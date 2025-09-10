@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Destinations - Etudex{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Nos Destinations</h1>
+    <p>Découvrez toutes nos destinations de voyage</p>
+</section>
+
+<section class="destinations-container">
+    <div class="destinations-grid">
+        {% for destination in destinations %}
+        <div class="destination-card">
+            <div class="card-image">
+                <div class="placeholder-image">{{ destination.image_placeholder }}</div>
+            </div>
+            <div class="card-content">
+                <h3>{{ destination.name }}</h3>
+                <p>{{ destination.description }}</p>
+                {% if destination.price %}
+                <div class="destination-price">À partir de {{ destination.price }}€</div>
+                {% endif %}
+                {% if destination.duration %}
+                <div class="destination-duration">{{ destination.duration }}</div>
+                {% endif %}
+                <button class="btn-primary">Réserver maintenant</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

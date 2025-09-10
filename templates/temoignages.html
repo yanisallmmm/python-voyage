@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Témoignages - Etudex{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Témoignages</h1>
+    <p>Ce que nos clients disent de nous</p>
+</section>
+
+<section class="testimonials-carousel">
+    <div class="carousel-container">
+        <div class="carousel-wrapper" id="testimonialsCarousel">
+            {% for testimonial in testimonials %}
+            <div class="testimonial-slide {% if loop.first %}active{% endif %}">
+                <div class="testimonial-content">
+                    <div class="testimonial-photo">
+                        <div class="placeholder-photo">{{ testimonial.name[:2].upper() }}</div>
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"{{ testimonial.message }}"</p>
+                        <div class="testimonial-author">
+                            <h4>{{ testimonial.name }}</h4>
+                            <span>{{ testimonial.role }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="carousel-controls">
+            <button class="carousel-btn prev-btn" id="prevBtn">❮</button>
+            <button class="carousel-btn next-btn" id="nextBtn">❯</button>
+        </div>
+        <div class="carousel-indicators">
+            {% for testimonial in testimonials %}
+            <span class="indicator {% if loop.first %}active{% endif %}" data-slide="{{ loop.index0 }}"></span>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

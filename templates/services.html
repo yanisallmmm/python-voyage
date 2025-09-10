@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Services - Etudex{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Nos Services</h1>
+    <p>Découvrez tous nos services pour vos voyages</p>
+</section>
+
+<section class="services-container">
+    <div class="services-grid">
+        {% for service in services %}
+        <div class="service-card">
+            <div class="service-icon">{{ service.icon }}</div>
+            <h3>{{ service.name }}</h3>
+            <p>{{ service.description }}</p>
+            <button class="btn-primary">En savoir plus</button>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Profil - Etudex{% endblock %}
+
+{% block content %}
+<section class="profile-container">
+    <div class="profile-wrapper">
+        <div class="profile-header">
+            <h1>Mon Profil</h1>
+            <div class="user-info">
+                <div class="user-avatar">
+                    <div class="avatar-placeholder" id="userAvatar">{{ user.name[:1].upper() }}</div>
+                </div>
+                <div class="user-details">
+                    <h2 id="userName">{{ user.name }}</h2>
+                    <p id="userEmail">{{ user.email }}</p>
+                    <div class="status {% if user.is_approved %}approved{% else %}pending{% endif %}">
+                        {% if user.is_approved %}
+                            Compte approuvé
+                        {% else %}
+                            En attente d'approbation
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <div class="action-card">
+                <h3>Contacter l'agence</h3>
+                <p>Envoyez un message à notre équipe pour toute question ou demande spéciale.</p>
+                <form method="POST" action="{{ url_for('contact') }}" class="message-form">
+                    <div class="form-group">
+                        <label for="messageSubject">Sujet</label>
+                        <input type="text" id="messageSubject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="messageContent">Message</label>
+                        <textarea id="messageContent" name="message" rows="4" required></textarea>
+                        <input type="hidden" name="name" value="{{ user.name }}">
+                        <input type="hidden" name="email" value="{{ user.email }}">
+                    </div>
+                    <button type="submit" class="btn-primary">Envoyer le message</button>
+                </form>
+            </div>
+
+            <div class="action-card">
+                <h3>Mes réservations</h3>
+                <p>Consultez et gérez vos réservations de voyages.</p>
+                <div class="reservations-list" id="reservationsList">
+                    <p class="no-reservations">Aucune réservation pour le moment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
